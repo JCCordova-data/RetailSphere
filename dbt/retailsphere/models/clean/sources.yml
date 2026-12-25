@@ -24,3 +24,77 @@ sources:
             description: "Source TEXT review creation date/time."
           - name: review_answer_timestamp
             description: "Source TEXT review answer date/time."
+
+      - name: customers
+        description: "All source customer records, one per customer_id."
+        columns:
+          - name: customer_id
+            description: "Source customer record identifier referenced by orders."
+          - name: customer_unique_id
+            description: "Source buyer identifier; repeats for returning buyers."
+          - name: customer_zip_code_prefix
+            description: "Source TEXT postal prefix, with leading zeros."
+          - name: customer_city
+            description: "Source customer city."
+          - name: customer_state
+            description: "Source Brazilian state (UF) code."
+
+      - name: orders
+        description: "All source orders, one per order_id."
+        columns:
+          - name: order_id
+            description: "Source order identifier, preserved as TEXT."
+          - name: customer_id
+            description: "Identifier of the customer record that placed the order."
+          - name: order_status
+            description: "Source order status, such as delivered or canceled."
+          - name: order_purchase_timestamp
+            description: "Source TEXT purchase date/time."
+          - name: order_approved_at
+            description: "Source TEXT payment approval date/time."
+          - name: order_delivered_carrier_date
+            description: "Source TEXT date/time of handover to the carrier."
+          - name: order_delivered_customer_date
+            description: "Source TEXT date/time of delivery to the customer."
+          - name: order_estimated_delivery_date
+            description: "Source TEXT estimated delivery date."
+
+      - name: order_items
+        description: "All source order items, one per (order_id, order_item_id)."
+        columns:
+          - name: order_id
+            description: "Identifier of the order that contains the item."
+          - name: order_item_id
+            description: "Source TEXT item number, unique only within an order."
+          - name: product_id
+            description: "Identifier of the product sold."
+          - name: seller_id
+            description: "Identifier of the seller fulfilling the item."
+          - name: shipping_limit_date
+            description: "Source TEXT seller shipping deadline."
+          - name: price
+            description: "Source TEXT item price."
+          - name: freight_value
+            description: "Source TEXT item freight value."
+
+      - name: products
+        description: "All source products, one per product_id; 'lenght' is the source spelling."
+        columns:
+          - name: product_id
+            description: "Source product identifier, preserved as TEXT."
+          - name: product_category_name
+            description: "Source product category name in Portuguese; may be missing."
+          - name: product_name_lenght
+            description: "Source TEXT product name length in characters."
+          - name: product_description_lenght
+            description: "Source TEXT product description length in characters."
+          - name: product_photos_qty
+            description: "Source TEXT number of product photos."
+          - name: product_weight_g
+            description: "Source TEXT product weight in grams."
+          - name: product_length_cm
+            description: "Source TEXT product length in centimeters."
+          - name: product_height_cm
+            description: "Source TEXT product height in centimeters."
+          - name: product_width_cm
+            description: "Source TEXT product width in centimeters."

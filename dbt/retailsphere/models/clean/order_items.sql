@@ -10,7 +10,7 @@ WITH validated AS (
             pg_input_is_valid(freight_value, 'numeric')
             AND freight_value !~* '^[[:space:]]*(nan|[+-]?inf(inity)?)[[:space:]]*$'
         ) AS is_freight_value_valid
-    FROM raw.order_items
+    FROM {{ source('raw', 'order_items') }}
 )
 
 -- Preserve all rows, including duplicate keys, missing values and invalid amounts.
