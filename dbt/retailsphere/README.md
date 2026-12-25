@@ -40,7 +40,7 @@ dbt debug    # checks the profile and the database connection
 dbt build    # runs the 10 models and all data tests
 ```
 
-Last full build (2026-11-17): `PASS=118 WARN=0 ERROR=0 SKIP=0 TOTAL=118` — 10 views plus 108 data tests.
+Last full build (2026-12-25): `PASS=118 WARN=0 ERROR=0 SKIP=0 TOTAL=118` — 10 views plus 108 data tests.
 
 ## Tests
 

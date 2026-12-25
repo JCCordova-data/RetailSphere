@@ -10,7 +10,7 @@ RetailSphere is a portfolio project that builds a complete data pipeline on the 
 
 **Status:** the pipeline runs end to end locally (ingestion, dbt models and tests, Power BI report).
 
-- Last full `dbt build`: 2026-11-17 — `PASS=118 WARN=0 ERROR=0 SKIP=0 TOTAL=118` (10 views + 108 data tests).
+- Last full `dbt build`: 2026-12-25 — `PASS=118 WARN=0 ERROR=0 SKIP=0 TOTAL=118` (10 views + 108 data tests).
 - Power BI report built on the five `analytics` views and reviewed on 2026-11-19.
 
 These are build results for this specific dataset snapshot, not continuously refreshed KPIs.
@@ -67,6 +67,7 @@ RetailSphere/
 ├── sql/
 │   ├── 020_create_raw_orders.sql   # RAW orders table
 │   └── 021_create_raw_tables.sql   # The other eight RAW tables
+├── scripts/iniciar.sh              # Session setup: activates .venv, starts PostgreSQL, loads PG* variables
 ├── src/                            # Python ingestion and profiling scripts
 │   ├── ingest_raw.py               # Configuration-driven RAW ingestion (all 9 CSVs)
 │   ├── raw_datasets.py             # Dataset definitions used by the ingestion
@@ -97,7 +98,7 @@ RetailSphere/
 ```bash
 git clone https://github.com/JCCordova-data/RetailSphere.git
 cd RetailSphere
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
@@ -142,7 +143,7 @@ The Python scripts do not read `.env`. Set the connection variables in your shel
 
 ```bash
 export PGUSER=retailsphere PGDATABASE=retailsphere
-read -rsp "PostgreSQL password: " PGPASSWORD && export PGPASSWORD && echo
+printf 'PostgreSQL password: '; read -rs PGPASSWORD; export PGPASSWORD; echo
 ```
 
 `PGHOST` and `PGPORT` default to `127.0.0.1` and `5432`.
@@ -211,7 +212,7 @@ The `.pbix` was built in Import mode, so it contains the imported Olist data (pu
 
 ## Documentation
 
-Implementation notes live in `docs/`. Files are named after the ticket that produced them; RS-021 and RS-031 are written in Spanish, the rest in English.
+Implementation notes live in `docs/`. Files are named after the ticket that produced them; RS-021, RS-031 and RS-045 are written in Spanish, the rest in English.
 
 | File                                 | Content                                                  |
 | ------------------------------------ | -------------------------------------------------------- |
@@ -223,6 +224,7 @@ Implementation notes live in `docs/`. Files are named after the ticket that prod
 | [`docs/RS-038.md`](docs/RS-038.md)   | `repeat_customers` model                                 |
 | [`docs/RS-039.md`](docs/RS-039.md)   | `customer_satisfaction` model                            |
 | [`docs/RS-044.md`](docs/RS-044.md)   | MVP v1.0.0 release checklist                             |
+| [`docs/RS-045.md`](docs/RS-045.md)   | v1 audit and v1.0.0 release                              |
 
 ## License and Attribution
 
