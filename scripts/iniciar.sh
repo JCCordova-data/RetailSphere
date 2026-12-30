@@ -40,6 +40,6 @@ _rs_iniciar() {
     printf '%s\n' "$salida" | tail -n 25
     return 1
   fi
-  echo "Todo listo. Rama: $(git branch --show-current). Abre Claude Code con: claude"
+  echo "Todo listo. Rama: $(git branch --show-current)."
 }
 _rs_iniciar
