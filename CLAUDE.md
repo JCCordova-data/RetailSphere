@@ -24,6 +24,7 @@ Proyecto de portafolio de Jhosep, estudiante que se prepara para prácticas de d
 - SQL: CTEs con nombres claros, palabras clave en mayúsculas, `ref()` y `source()`, nunca nombres de tabla fijos.
 - Todo modelo nuevo lleva descripción y pruebas en `schema.yml`, y deja claro qué representa una fila.
 - Una rama por ticket: `rs-045-descripcion-corta`. Commits pequeños: `feat:`, `fix:`, `docs:`, `test:`.
+- Idioma: README, docs, comentarios de código, descripciones de YAML y commits nuevos en inglés. Las respuestas a Jhosep, en español.
 
 ## Modo aprendizaje (importante)
 - La lógica del tema que Jhosep está estudiando la escribe ÉL. Da pistas, revisa y explica; no entregues la solución salvo que la pida expresamente después de intentarlo.

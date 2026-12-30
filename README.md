@@ -10,7 +10,7 @@ RetailSphere is a portfolio project that builds a complete data pipeline on the 
 
 **Status:** the pipeline runs end to end locally (ingestion, dbt models and tests, Power BI report).
 
-- Last full `dbt build`: 2026-12-25 — `PASS=118 WARN=0 ERROR=0 SKIP=0 TOTAL=118` (10 views + 108 data tests).
+- Last full `dbt build`: 2026-12-29 — `PASS=118 WARN=0 ERROR=0 SKIP=0 TOTAL=118` (10 views + 108 data tests).
 - Power BI report built on the five `analytics` views and reviewed on 2026-11-19.
 
 These are build results for this specific dataset snapshot, not continuously refreshed KPIs.
@@ -135,6 +135,8 @@ Data is stored in the Docker named volume `retailsphere_postgres_data`. Restarti
 
 The original CSVs are excluded from version control through `.gitignore`. Keep them unchanged; all cleaning happens downstream in dbt.
 
+**Note:** do not open and save the CSVs with editors that change their formatting; the ingestion validates the exact header.
+
 **Data integrity:** during initial preparation, all nine extracted CSV files were verified against the downloaded ZIP archive using SHA-256 checksums, with no differences.
 
 ### 4. Create the RAW tables and ingest the CSVs
@@ -212,7 +214,7 @@ The `.pbix` was built in Import mode, so it contains the imported Olist data (pu
 
 ## Documentation
 
-Implementation notes live in `docs/`. Files are named after the ticket that produced them; RS-021, RS-031 and RS-045 are written in Spanish, the rest in English.
+Implementation notes live in `docs/`. Files are named after the ticket that produced them; RS-021 and RS-031 are written in Spanish, the rest in English.
 
 | File                                 | Content                                                  |
 | ------------------------------------ | -------------------------------------------------------- |
