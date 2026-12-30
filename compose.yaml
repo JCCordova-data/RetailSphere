@@ -2,6 +2,7 @@ services:
   postgres:
     image: postgres:18
     container_name: retailsphere-postgres
+    shm_size: 256mb
 
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?Variable requerida}

@@ -17,4 +17,4 @@ SELECT
     {{ is_invalid_timestamp('order_delivered_carrier_date') }} AS is_carrier_date_invalid,
     {{ is_invalid_timestamp('order_delivered_customer_date') }} AS is_customer_delivery_date_invalid,
     {{ is_invalid_timestamp('order_estimated_delivery_date') }} AS is_estimated_delivery_date_invalid
-FROM raw.orders
+FROM {{ source('raw', 'orders') }}

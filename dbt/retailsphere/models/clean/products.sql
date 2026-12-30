@@ -20,7 +20,7 @@ WITH validated AS (
             pg_input_is_valid(product_width_cm, 'numeric')
             AND product_width_cm !~* '^[[:space:]]*(nan|[+-]?inf(inity)?)[[:space:]]*$'
         ) AS is_product_width_cm_valid
-    FROM raw.products
+    FROM {{ source('raw', 'products') }}
 ),
 
 converted AS (

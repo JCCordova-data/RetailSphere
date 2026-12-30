@@ -28,6 +28,7 @@ dbt/retailsphere/example_backup/
 
 # dbt initialization logs
 dbt/logs/
+logs/
 
 # Reportes de estudio (solo locales)
 docs/aprendizaje/
